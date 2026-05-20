@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>식당 예약 자동화 도구</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">공정거래위원회 기준 차량 20분 이내</p>
+          <h1>식당 예약 자동화 도구</h1>
+        </div>
+        <div class="status-pill" id="overallStatus">준비 중</div>
+      </header>
+
+      <section class="summary-strip" aria-label="기본 조건">
+        <div>
+          <span>기준 위치</span>
+          <strong>공정거래위원회</strong>
+        </div>
+        <div>
+          <span>검색 범위</span>
+          <strong>차량 20분 이내</strong>
+        </div>
+        <div>
+          <span>필수 조건</span>
+          <strong>주차 가능 · 룸 보유</strong>
+        </div>
+      </section>
+
+      <section class="workflow" aria-label="예약 체크리스트">
+        <article class="step" data-step="attendees">
+          <div class="step-header">
+            <div>
+              <span class="step-number">1</span>
+              <h2>참석자 입력</h2>
+            </div>
+            <span class="step-state" id="attendeeState">미완료</span>
+          </div>
+          <div class="form-grid">
+            <label class="field span-2">
+              <span>참석자 이름 <em>필수</em></span>
+              <textarea id="attendeeInput" rows="5" placeholder="예: 김민수, 이지은, 박서준&#10;또는 한 줄에 한 명씩 입력"></textarea>
+            </label>
+            <label class="field">
+              <span>참석 인원</span>
+              <input id="headcountInput" type="number" min="1" value="0" />
+            </label>
+            <p class="hint" id="attendeeHint">이름은 쉼표 또는 줄바꿈으로 구분할 수 있습니다.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="conditions">
+          <div class="step-header">
+            <div>
+              <span class="step-number">2</span>
+              <h2>조건 입력</h2>
+            </div>
+            <span class="step-state" id="conditionState">미완료</span>
+          </div>
+          <div class="form-grid">
+            <label class="field span-2">
+              <span>제외 음식 <small>선택</small></span>
+              <input id="excludeInput" type="text" placeholder="예: 돼지고기 제외, 회 제외, 매운 음식 제외" />
+            </label>
+            <label class="field">
+              <span>예약 날짜</span>
+              <input id="dateInput" type="date" />
+            </label>
+            <label class="field">
+              <span>희망 시간</span>
+              <select id="timeInput">
+                <option>11:30</option>
+                <option selected>12:00</option>
+                <option>12:30</option>
+                <option>18:00</option>
+                <option>18:30</option>
+                <option>19:00</option>
+              </select>
+            </label>
+            <button class="primary-action" id="recommendButton" type="button">조건에 맞는 식당 추천</button>
+            <p class="hint span-2" id="conditionHint">제외 음식이 없으면 “없음”으로 표시하고 검색합니다.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="candidates">
+          <div class="step-header">
+            <div>
+              <span class="step-number">3</span>
+              <h2>식당 후보 목록</h2>
+            </div>
+            <span class="step-state" id="candidateState">추천 전</span>
+          </div>
+          <div class="notice" id="candidateNotice">참석자와 조건을 입력한 뒤 추천 버튼을 눌러주세요.</div>
+          <div class="candidate-list" id="candidateList"></div>
+        </article>
+
+        <article class="step" data-step="reservation">
+          <div class="step-header">
+            <div>
+              <span class="step-number">4</span>
+              <h2>예약 확인</h2>
+            </div>
+            <span class="step-state" id="reservationState">대기</span>
+          </div>
+          <div class="reservation-panel" id="reservationPanel">
+            <p class="empty">식당을 선택하면 최종 확인 정보가 표시됩니다.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="message">
+          <div class="step-header">
+            <div>
+              <span class="step-number">5</span>
+              <h2>공지 쪽지 작성</h2>
+            </div>
+            <span class="step-state" id="messageState">대기</span>
+          </div>
+          <label class="field">
+            <span>사내 메신저 공지 초안</span>
+            <textarea id="messageDraft" rows="11" placeholder="예약 확인 후 공지 초안이 자동 생성됩니다."></textarea>
+          </label>
+          <div class="action-row">
+            <button class="secondary-action" id="copyButton" type="button" disabled>공지 문구 복사</button>
+            <span class="copy-result" id="copyResult"></span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
